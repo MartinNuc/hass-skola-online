@@ -1,5 +1,8 @@
 """Every key the code emits (config/options steps, selector option labels)
-must exist in strings.json and both shipped translations, or hassfest fails.
+must exist in both shipped translations, or hassfest fails.
+
+Custom integrations don't use strings.json: translations/en.json is the
+English source and cs.json must mirror its keys.
 """
 
 import json
@@ -8,7 +11,6 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parents[1]
 COMPONENT = REPO_ROOT / "custom_components" / "skola_online"
 
-STRINGS = COMPONENT / "strings.json"
 EN = COMPONENT / "translations" / "en.json"
 CS = COMPONENT / "translations" / "cs.json"
 
@@ -27,19 +29,17 @@ def _keys(obj, prefix: str = "") -> set[str]:
     return keys
 
 
-def test_en_translation_is_byte_for_byte_identical_to_strings_json():
-    """strings.json's own text *is* the English translation; en.json is a
-    plain copy so nothing drifts between the two.
-    """
-    assert EN.read_text(encoding="utf-8") == STRINGS.read_text(encoding="utf-8")
+def test_component_ships_no_strings_json():
+    """strings.json is for core integrations only; the Marketplace ignores it."""
+    assert not (COMPONENT / "strings.json").exists()
 
 
-def test_cs_translation_has_every_key_strings_json_has():
-    assert _keys(_load(CS)) == _keys(_load(STRINGS))
+def test_cs_translation_has_every_key_en_has():
+    assert _keys(_load(CS)) == _keys(_load(EN))
 
 
 def test_event_title_selector_options_are_translated_in_every_file():
-    for path in (STRINGS, EN, CS):
+    for path in (EN, CS):
         data = _load(path)
         assert data["options"]["step"]["init"]["data"]["event_title"]
         options = data["selector"]["event_title"]["options"]

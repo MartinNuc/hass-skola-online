@@ -16,17 +16,36 @@ browser does. If the site changes and something breaks, please
 
 Requires Home Assistant 2025.3 or newer.
 
+### Marketplace (Home Assistant 2026.11 and newer)
+
+1. Open the repository in the Marketplace:
+
+   [![Open your Home Assistant instance and open the repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=MartinNuc&repository=hass-skola-online&category=integration)
+
+2. Install **Škola Online**. No restart is needed.
+3. Add the integration and sign in with your usual username and password:
+
+   [![Open your Home Assistant instance and start setting up Škola Online.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=skola_online)
+
+   Or go to *Settings → Devices & Services → Add Integration → Škola Online*.
+
+Repositories added from a link get update checks through GitHub, so connect
+the Marketplace to GitHub to be offered new versions.
+
+### HACS (older Home Assistant)
+
 1. In HACS, go to *⋮ → Custom repositories*. Add
    `https://github.com/MartinNuc/hass-skola-online` as an *Integration*.
 2. Install **Škola Online** and restart Home Assistant.
 3. Go to *Settings → Devices & Services → Add Integration → Škola Online*.
-   Sign in with your usual username and password.
+
+### Manually
+
+Copy `custom_components/skola_online/` into `config/custom_components/` and
+restart.
 
 If your account has more than one child, pick one, then add the integration
 again for each of the others.
-
-Without HACS, copy `custom_components/skola_online/` into
-`config/custom_components/` and restart.
 
 Signing in through *Přihlásit přes Microsoft* is not supported.
 
@@ -110,6 +129,8 @@ the school's server.
 Homework is checked when Home Assistant starts, then every two hours from 8:00
 to 22:00. It isn't checked overnight.
 
+<!-- ha-marketplace:exclude-start -->
+
 ## Development
 
 ```bash
@@ -138,3 +159,5 @@ list, and it refuses to save the file if any of them remain. It can't catch
 personal data it wasn't told about, so **read the file yourself** before you
 run `git add -f tests/fixtures/real_week.html`. Run
 `scripts/capture_fixture.py --help` for all the options.
+
+<!-- ha-marketplace:exclude-end -->

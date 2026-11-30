@@ -1,4 +1,4 @@
-"""The manifest is what HA and HACS validate first — keep it honest."""
+"""The manifest is what HA and the Marketplace validate first — keep it honest."""
 import json
 from pathlib import Path
 
@@ -13,6 +13,8 @@ def test_manifest_has_required_keys():
     assert manifest["iot_class"] == "cloud_polling"
     assert manifest["version"]
     assert manifest["requirements"] == ["beautifulsoup4>=4.12.0"]
+    # Optional for the Marketplace, but a missing key is a HACS action warning.
+    assert manifest["categories"] == ["productivity_information.calendars_todos"]
 
 
 def test_api_package_does_not_import_home_assistant():
